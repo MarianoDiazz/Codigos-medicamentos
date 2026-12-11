@@ -6,7 +6,20 @@ Las sugerencias son orientativas: el código tiene que coincidir con el diagnós
 
 ## Usar en la computadora
 
-Abrí `index.html` en el navegador. No necesita instalación.
+Abrí `index.html` en el navegador. No necesita instalación (la búsqueda con IA solo funciona en el sitio publicado).
+
+## Búsqueda con IA
+
+Si un medicamento no está en la base, la app puede buscarlo en la web con Claude. En Vercel, en
+Settings → Environment Variables, cargar y después volver a desplegar:
+
+| Variable | Qué es |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | Clave de https://platform.claude.com (se paga por uso) |
+| `CLAVE_ACCESO` | Contraseña que pide la app antes de buscar con IA |
+| `CLAUDE_MODEL` | Opcional. Por defecto `claude-opus-5-5`; `claude-haiku-5-5` es más barato |
+
+Solo se envía el nombre del medicamento. No escribir datos de afiliados en el buscador.
 
 ## Agregar medicamentos para todos
 

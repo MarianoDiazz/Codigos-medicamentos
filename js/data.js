@@ -48,7 +48,9 @@
 
   // Códigos CIE-10 que NO están en la lista del trabajo (se muestran marcados)
   const CODIGOS_EXTRA = {
+    E114: 'Diabetes mellitus tipo 2, con complicaciones neurológicas',
     E119: 'Diabetes mellitus tipo 2, sin complicaciones',
+    G629: 'Polineuropatía, no especificada',
     E538: 'Deficiencia de otras vitaminas del grupo B',
     E559: 'Deficiencia de vitamina D, no especificada',
     G470: 'Trastornos del inicio y mantenimiento del sueño (insomnio)',
@@ -100,7 +102,7 @@
     ['Apixabán', 'Eliquis', 'Anticoagulante', 'I48 I499', 'El código depende de por qué está anticoagulado: confirmar.'],
     ['Rivaroxabán', 'Xarelto', 'Anticoagulante', 'I48 I499', 'El código depende de por qué está anticoagulado: confirmar.'],
     ['Acenocumarol', 'Sintrom', 'Anticoagulante', 'I48 I499', 'El código depende de por qué está anticoagulado: confirmar.'],
-    ['Aspirina (dosis baja)', 'Aspirinetas, Ácido acetilsalicílico', 'Antiagregante plaquetario', 'I251'],
+    ['Aspirina (dosis baja)', 'Aspirinetas, Aspirina Prevent, Ácido acetilsalicílico', 'Antiagregante plaquetario', 'I251'],
     ['Clopidogrel', 'Plavix', 'Antiagregante plaquetario', 'I251'],
 
     // Mareo y vértigo
@@ -262,6 +264,8 @@
     ['Dapagliflozina', 'Forxiga', 'Diabetes tipo 2', 'E119', OJO_DIABETES],
     ['Insulina', 'Lantus, Glargina', 'Diabetes', 'E119', OJO_DIABETES],
     ['Alendronato', '', 'Osteoporosis', 'M810'],
+    ['Ácido ibandrónico', 'Femorel, Ibandronato', 'Osteoporosis', 'M810'],
+    ['Ácido tióctico', 'Biletan, Biletan Forte, Ácido alfa lipoico', 'Neuropatía (también se usa como hepatoprotector)', 'G629 E114', 'El código depende del motivo: confirmar.'],
 
     // Vitaminas
     ['Complejo B', 'Vitaminas B1 B6 B12', 'Vitaminas del complejo B', 'E56 E568'],
