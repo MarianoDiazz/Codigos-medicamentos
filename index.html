@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Códigos de medicamentos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8A%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Códigos de medicamentos</h1>
+    <p>Escribí el medicamento y te recomienda el código CIE-10.</p>
+  </header>
+
+  <main>
+    <nav aria-label="Secciones">
+      <button type="button" data-vista="buscar" aria-pressed="true">Buscar medicamento</button>
+      <button type="button" data-vista="codigos" aria-pressed="false">Ver códigos</button>
+    </nav>
+
+    <section id="vista-buscar">
+      <input id="consulta" type="search" autocomplete="off" autofocus
+             placeholder="Ej: losartán, Tafirol, omeprazol 20 mg" aria-label="Nombre del medicamento">
+      <p class="ayuda">Tocá un código para copiarlo. Con <kbd>Enter</kbd> copiás el primero recomendado.</p>
+      <div id="resultados" aria-live="polite"></div>
+
+      <details id="agregar">
+        <summary>Agregar un medicamento que no está</summary>
+        <form id="form-agregar">
+          <label>Nombre del medicamento <input name="nombre" required maxlength="80"></label>
+          <label>Para qué sirve <input name="uso" maxlength="120"></label>
+          <label>Código <select name="codigo" required></select></label>
+          <button type="submit">Guardar</button>
+        </form>
+        <p class="ayuda">Se guarda solo en este navegador.</p>
+      </details>
+    </section>
+
+    <section id="vista-codigos" hidden>
+      <input id="filtro" type="search" autocomplete="off" placeholder="Filtrar por código o diagnóstico" aria-label="Filtrar códigos">
+      <ul id="lista-codigos"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Las sugerencias son orientativas: el código tiene que coincidir con el diagnóstico que indicó el médico.
+  </footer>
+
+  <div id="aviso" role="status" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
