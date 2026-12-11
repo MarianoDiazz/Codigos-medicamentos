@@ -2,9 +2,9 @@
   'use strict';
 
   const { CODIGOS_PROPIOS, CODIGOS_EXTRA, MEDICAMENTOS } = window.DATA;
-  const { buscar, normalizar, limpiarConsulta } = window.SEARCH;
+  const { buscar, normalizar, limpiarConsulta, combinar } = window.SEARCH;
+  const BASE = combinar(MEDICAMENTOS, window.PAMI.medicamentos);
   const CLAVE = 'medicamentosPropios';
-  const CLAVE_IA = 'claveAcceso';
   const $ = (s) => document.querySelector(s);
 
   const consulta = $('#consulta');
@@ -41,7 +41,7 @@
     }
   }
 
-  const descripcion = (c, med) => CODIGOS_PROPIOS[c] || CODIGOS_EXTRA[c] || med?.descripciones?.[c] || '';
+  const descripcion = (c) => CODIGOS_PROPIOS[c] || CODIGOS_EXTRA[c] || '';
 
   let temporizador;
   function mostrarAviso(texto) {
@@ -60,11 +60,11 @@
     }
   }
 
-  function botonCodigo(codigo, clase, med) {
+  function botonCodigo(codigo, clase) {
     const fuera = !(codigo in CODIGOS_PROPIOS);
     return el('button', { type: 'button', class: `codigo ${clase}`, onclick: () => copiar(codigo) },
       el('strong', {}, codigo),
-      el('span', {}, descripcion(codigo, med)),
+      el('span', {}, descripcion(codigo)),
       fuera ? el('em', {}, 'Fuera de tu lista') : null);
   }
 
@@ -74,13 +74,11 @@
     return el('article', {},
       el('h2', {}, med.nombre + marca),
       med.uso ? el('p', { class: 'uso' }, med.uso) : null,
-      el('h3', {}, 'Recomendado'),
-      botonCodigo(principal, 'principal', med),
+      principal ? el('h3', {}, 'Recomendado') : el('p', { class: 'nota' }, 'Sin código sugerido: confirmá el diagnóstico.'),
+      principal ? botonCodigo(principal, 'principal') : null,
       otros.length ? el('h3', {}, 'Alternativas según el diagnóstico') : null,
-      ...otros.map((c) => botonCodigo(c, 'alternativa', med)),
+      ...otros.map((c) => botonCodigo(c, 'alternativa')),
       med.nota ? el('p', { class: 'nota' }, med.nota) : null,
-      med.fuentes?.length ? el('p', { class: 'fuentes' }, 'Fuentes: ',
-        ...med.fuentes.flatMap((u, i) => [i ? ', ' : '', enlace(u, new URL(u).hostname)])) : null,
       med.propio ? el('button', { type: 'button', class: 'borrar', onclick: () => borrar(med.nombre) }, 'Quitar este medicamento') : null);
   }
 
@@ -96,21 +94,17 @@
     resultados.replaceChildren();
     if (limpiarConsulta(texto).length < 2) return;
 
-    const encontrados = buscar(texto, [...leerPropios(), ...MEDICAMENTOS]);
+    const encontrados = buscar(texto, [...leerPropios(), ...BASE]);
     const dudoso = encontrados.length && encontrados[0].puntaje < 60;
-    const botonIA = el('button', { type: 'button', class: 'ia', onclick: () => buscarConIA(texto) },
-      `Buscar "${texto}" con IA`);
-
     if (encontrados.length && !dudoso) {
-      resultados.append(...encontrados.map(tarjeta), botonIA);
+      resultados.append(...encontrados.map(tarjeta));
       return;
     }
 
     const url = `https://www.google.com/search?q=${encodeURIComponent(`${texto} medicamento para qué sirve`)}`;
     resultados.append(
-      el('p', {}, `"${texto}" no está en la base. Apretá Enter para buscarlo con IA.`),
-      botonIA,
-      el('p', {}, enlace(url, 'Buscar en Google')));
+      el('p', {}, `"${texto}" no está en la base.`),
+      el('p', {}, enlace(url, 'Buscar en Google'), ' y después agregalo abajo, así la próxima vez aparece.'));
     if (dudoso) {
       resultados.append(el('p', { class: 'nota' }, 'Nombres parecidos en la base (revisá que sea el mismo):'),
         ...encontrados.map(tarjeta));
@@ -118,67 +112,12 @@
     $('#form-agregar').elements.nombre.value = texto;
   }
 
-  let buscando = false;
-  async function buscarConIA(texto) {
-    if (buscando) return;
-    let clave = '';
-    try { clave = localStorage.getItem(CLAVE_IA) || ''; } catch { /* sin almacenamiento */ }
-    if (!clave) clave = (prompt('Clave de acceso para buscar con IA:') || '').trim();
-    if (!clave) return;
-
-    buscando = true;
-    const estado = el('p', { class: 'nota', id: 'estado-ia' }, `Buscando "${texto}" con IA, puede tardar unos segundos...`);
-    resultados.prepend(estado);
-    try {
-      const r = await fetch('/api/sugerir', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-clave': encodeURIComponent(clave) },
-        body: JSON.stringify({ nombre: texto }),
-      });
-      const cuerpo = await r.json().catch(() => ({}));
-      if (r.status === 401) {
-        try { localStorage.removeItem(CLAVE_IA); } catch { /* sin almacenamiento */ }
-        throw new Error('Clave incorrecta. Volvé a buscar para escribirla otra vez.');
-      }
-      if (!r.ok) throw new Error(cuerpo.error || 'No se pudo buscar con IA.');
-      try { localStorage.setItem(CLAVE_IA, clave); } catch { /* sin almacenamiento */ }
-      // Si mientras tanto se escribió otra cosa, no pisar la pantalla
-      if (consulta.value.trim() !== texto) return;
-      if (!cuerpo.medicamento) {
-        estado.textContent = `La IA no pudo confirmar qué es "${texto}". Revisá cómo está escrito.`;
-        return;
-      }
-      mostrarIA(texto, cuerpo.medicamento);
-    } catch (error) {
-      estado.textContent = error.message;
-    } finally {
-      buscando = false;
-    }
-  }
-
-  // El resultado se guarda solo si la persona lo confirma
-  function mostrarIA(texto, med) {
-    const guardar = el('button', { type: 'button', class: 'ia', onclick: () => {
-      const propio = { ...med, marcas: [texto], propio: true };
-      const lista = leerPropios().filter((m) => normalizar(m.nombre) !== normalizar(med.nombre));
-      if (!guardarPropios([...lista, propio])) return;
-      render();
-      mostrarAviso('Guardado en este navegador');
-    } }, 'Es correcto, guardarlo');
-    resultados.replaceChildren(
-      el('p', { class: 'nota' }, 'Sugerencia generada con IA: verificá antes de cargarla.'),
-      tarjeta({ med, coincide: med.nombre }),
-      guardar);
-  }
-
   consulta.addEventListener('input', render);
   consulta.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
-    const texto = consulta.value.trim();
-    if (limpiarConsulta(texto).length < 2) return;
-    const encontrados = buscar(texto, [...leerPropios(), ...MEDICAMENTOS]);
+    // Con coincidencias dudosas hay que elegir a mano
+    const encontrados = buscar(consulta.value.trim(), [...leerPropios(), ...BASE]);
     if (encontrados.length && encontrados[0].puntaje >= 60) resultados.querySelector('.principal')?.click();
-    else buscarConIA(texto);
   });
 
   // Alta de medicamentos propios

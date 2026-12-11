@@ -80,9 +80,6 @@ article h3 { margin: 12px 0 6px; font-size: .85rem; color: var(--gris); font-wei
 .nota { margin: 10px 0; padding: 8px 12px; border-radius: 8px; background: var(--ambar-suave); color: var(--ambar); font-size: .9rem; }
 .borrar { border: 0; background: none; padding: 4px 0; color: #a01b1b; text-decoration: underline; }
 
-.ia { width: 100%; padding: 12px; margin-bottom: 12px; border: 0; border-radius: 8px; background: var(--azul); color: #fff; font-weight: 600; }
-.fuentes { margin: 8px 0 0; font-size: .8rem; color: var(--gris); overflow-wrap: anywhere; }
-
 details { margin-top: 20px; }
 summary { cursor: pointer; color: var(--azul); font-weight: 600; }
 form { display: grid; gap: 10px; margin-top: 12px; }

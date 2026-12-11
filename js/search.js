@@ -54,11 +54,60 @@
     if (consulta.length >= 4) {
       const margen = consulta.length >= 7 ? 2 : 1;
       for (const candidato of [nombre, ...partes]) {
+        if (Math.abs(candidato.length - consulta.length) > margen) continue;
         const d = distancia(consulta, candidato);
         if (d <= margen) return 50 - d * 5;
       }
     }
     return 0;
+  }
+
+  // Nombres de PAMI que corresponden a un medicamento de la base propia
+  const ALIAS = {
+    'candesartan cilexetil': 'Candesartán',
+    'clonixinato lisina': 'Clonixinato de lisina',
+    gabapentin: 'Gabapentina',
+    trazodone: 'Trazodona',
+    memantine: 'Memantina',
+    donepezilo: 'Donepecilo',
+    atorvastatin: 'Atorvastatina',
+    simvastatin: 'Simvastatina',
+    'acido acetilsalicilico': 'Aspirina (dosis baja)',
+    'sulfametoxazol trimetoprima': 'Trimetoprima + sulfametoxazol',
+    'potasio citrato': 'Citrato de potasio',
+    'ipratropio bromuro': 'Ipratropio',
+    'tiotropio bromuro': 'Tiotropio',
+    budesonide: 'Budesonida',
+    'fluticasona salmeterol': 'Salmeterol + fluticasona',
+    'vitamina b complejo': 'Complejo B',
+    'sodio divalproato': 'Ácido valproico',
+    'pridinol mesilato': 'Pridinol',
+    'ergotamina cafeina otros': 'Ergotamina + cafeína',
+  };
+
+  // Une la base propia (revisada a mano) con el listado de PAMI
+  function combinar(propios, pami) {
+    const base = propios.map((m) => ({ ...m, marcas: [...m.marcas] }));
+    const porNombre = new Map(base.map((m) => [normalizar(m.nombre), m]));
+    const usadas = new Set(base.flatMap((m) => m.marcas.map(normalizar)));
+    for (const [nombre, marcas, uso, codigos] of pami) {
+      const clave = normalizar(nombre);
+      const existente = porNombre.get(normalizar(ALIAS[clave] || nombre));
+      const nuevas = marcas.filter((m) => !usadas.has(normalizar(m)));
+      if (existente) existente.marcas.push(...nuevas);
+      else base.push({ nombre, marcas: nuevas, uso, codigos: codigos ? codigos.split(' ') : [], nota: '' });
+    }
+    return base;
+  }
+
+  const cache = new Map();
+  function preparar(nombre) {
+    let limpio = cache.get(nombre);
+    if (limpio === undefined) {
+      limpio = limpiarConsulta(nombre) || normalizar(nombre);
+      cache.set(nombre, limpio);
+    }
+    return limpio;
   }
 
   function buscar(texto, medicamentos, limite = 6) {
@@ -69,7 +118,7 @@
       let puntaje = 0;
       let coincide = med.nombre;
       for (const nombre of [med.nombre, ...med.marcas]) {
-        const p = puntuar(consulta, normalizar(nombre));
+        const p = puntuar(consulta, preparar(nombre));
         if (p > puntaje) {
           puntaje = p;
           coincide = nombre;
@@ -77,13 +126,16 @@
       }
       if (puntaje > 0) resultados.push({ med, puntaje, coincide });
     }
-    resultados.sort((a, b) => b.puntaje - a.puntaje || a.med.nombre.localeCompare(b.med.nombre, 'es'));
+    // A igual puntaje, primero las drogas solas y de nombre más corto
+    const partes = (r) => r.med.nombre.split('+').length;
+    resultados.sort((a, b) => b.puntaje - a.puntaje || partes(a) - partes(b)
+      || a.med.nombre.length - b.med.nombre.length || a.med.nombre.localeCompare(b.med.nombre, 'es'));
     // Si hay una coincidencia clara, no mostrar las dudosas
     const mejor = resultados.length ? resultados[0].puntaje : 0;
     return resultados.filter((r) => mejor < 60 || r.puntaje >= 60).slice(0, limite);
   }
 
-  const api = { normalizar, limpiarConsulta, buscar };
+  const api = { normalizar, limpiarConsulta, buscar, combinar };
   if (typeof module !== 'undefined') module.exports = api;
   else root.SEARCH = api;
 })(this);

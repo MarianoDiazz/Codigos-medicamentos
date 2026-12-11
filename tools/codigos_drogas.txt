@@ -1,0 +1,225 @@
+# Qué código CIE-10 se sugiere para cada droga del listado de PAMI.
+# Formato:   CODIGOS | Para qué sirve | droga; droga; droga
+# El primer código es el recomendado. "-" significa sin sugerencia.
+# Las drogas van como figuran en PAMI (no importan acentos ni puntuación).
+# Una combinación (a+b) que no figure usa la línea de su primera droga.
+
+# --- Corazón y presión ---
+I10 | Antihipertensivo | aliskiren; amlodipina; candesartán cilexetil; enalapril; felodipina; irbesartán; lercanidipina; lisinopril; losartán; olmesartán; olmesartan+hidroclorotiazida; perindopril; ramipril; telmisartán; valsartán; clonidina+clortalidona; metildopa; rilmenidina; hidralazina; labetalol; indapamida; clortalidona; hidroclorotiazida; amlodipina+atorvastatín
+I10 I499 | Betabloqueante: presión y arritmias | atenolol; bisoprolol; metoprolol; nebivolol; carvedilol; propranolol
+I10 I499 | Presión, angina y arritmias | verapamilo; diltiazem
+I10 I209 | Presión y angina | nifedipina
+I10 R600 | Diurético | furosemida; espironolactona; hidroclorotiazida+amilorida; furosemida+amilorida
+I500 I10 | Insuficiencia cardíaca | sacubitrilo+valsartán; eplerenona
+I499 I49 | Antiarrítmico | amiodarona; propafenona; flecainida; quinidina,sulfato; sotalol
+I499 I500 | Arritmias e insuficiencia cardíaca | digoxina
+I209 I251 | Angina de pecho | isosorbide,dinitrato; isosorbide,mononitrato; nitroglicerina; trimetazidina; ivabradina
+I48 I499 | Anticoagulante (confirmar motivo) | acenocumarol; warfarina; dabigatrán; rivaroxabán
+I802 I269 | Anticoagulante inyectable | enoxaparina sódica; nadroparina cálcica; heparina sódica
+I251 | Antiagregante plaquetario | clopidogrel; prasugrel; ticagrelor; tirofiban; clopidogrel+acetilsalicílico,ác.
+I251 R520 | Antiagregante (dosis alta: analgésico) | acetilsalicílico,ác.
+I739 | Circulación periférica | pentoxifilina; cilostazol; buflomedil; bametano+asoc.; isoxsuprina
+I872 | Insuficiencia venosa | diosmina; diosmina+hesperidina micronizada; hidrosmina; hidroxietil rutósidos; troxerrutina+escina; troxerrutina+magn.ascorbato; cumarina; cumarina+troxerrutina; castaño de indias+asoc.; escina(extr.cast.de Indias); escina+asoc.
+K649 I872 | Hemorroides y várices | ruscogenina+hesperidina+asoc.; ruscogenina+meliloto,ext.fluido
+I951 | Hipotensión | midodrine
+
+# --- Colesterol, diabetes, hormonas ---
+E780 | Colesterol | atorvastatín; rosuvastatina; simvastatin; fluvastatina; ezetimibe; colestiramina; atorvastatín+ezetimibe; rosuvastatina+ezetimibe; ezetimibe+simvastatin; beta-sitosterol
+E781 E780 | Triglicéridos y colesterol | fenofibrato; fenofibrato micronizado; fenofíbrico,ác.; bezafibrato; ciprofibrato; clofibrato; gemfibrozil; ácido omega 3-ésteres etílicos a; icosapento de etilo; aceite de pescado; aceite de salmón; atorvastatín+fenofibrato; rosuvastatina+fenofibrato; ezetimibe+fenofibrato
+E119 | Diabetes tipo 2 | metformina; glibenclamida; gliclazida; glimepiride; glipizida; clorpropamida; repaglinida; pioglitazona; rosiglitazona; sitagliptina; saxagliptina; linagliptina; vildagliptin; empagliflozina; dapagliflozina; semaglutida
+E119 | Insulina | insulina aspártica; insulina aspártica bifásica; insulina degludec; insulina glargina; insulina glulisina; insulina humana; insulina lispro; ins.lispro+ins.lispro protamina
+E119 | Insumo para diabetes | dispositivo para aplic.insulina; tiras reactivas
+E162 | Hipoglucemia | glucagon; diazóxido
+E039 | Hormona tiroidea | levotiroxina; liotironina; triac; trh
+E059 | Hipertiroidismo | metimazol
+E669 | Obesidad | orlistat; mazindol
+E221 | Hiperprolactinemia | cabergolina
+E274 | Insuficiencia suprarrenal | fludrocortisona; acth
+E291 | Déficit de testosterona | testosterona
+N951 | Menopausia | estradiol; estriol; estrógenos conjugados nat.; promestriene; tibolona; prasterona; prasterona+procaína+asoc.; estradiol+noretisterona; estradiol+medroxiprogesterona; drospirenona+estradiol; levonorgestrel+estradiol; nomegestrol,acetato+estradiol; estradiol+prasterona
+N926 | Trastornos menstruales / hormonal | progesterona; hidroxiprogesterona; nomegestrol; noretisterona; estradiol+hidroxiprogesterona; estradiol+ciproterona
+Z304 | Anticonceptivo | desogestrel; desogestrel+etinilestradiol; dienogest+etinilestradiol; dienogest+valerato de estradiol; drospirenona+etinilestradiol; etinilestradiol+gestodeno; etonogestrel+etinilestradiol; levonorgestrel+etinilestradiol; noretisterona+etinilestradiol
+N979 | Fertilidad | gonadotrofina coriónica
+N939 | Sangrado uterino | ergonovina
+E790 M109 | Ácido úrico / gota | allopurinol; febuxostat; allopurinol+colchicina
+M109 | Gota | colchicina
+
+# --- Dolor, huesos y músculos ---
+R520 R51 | Analgésico y antifebril | paracetamol; dipirona; paracetamol+dipirona; paracetamol+ibuprofeno; acetilsalicílico,ác.+asoc.; acetilsalicílico,ác.+vit.c+vit.e; antipirina+sodio,carbonato+asoc.; colina,salicilato+asoc.
+R520 M199 N946 | Antiinflamatorio y analgésico | ibuprofeno; naproxeno; dexketoprofeno; flurbiprofeno; tolfenámico,ác.; loxoprofeno sódico anhidro
+M199 R520 M545 | Antiinflamatorio | diclofenac sódico; diclofenac potásico; diclofenac dietilamina; diclofenac+pridinol; indometacina; etofenamato; diclofenac sódico+paracetamol; diclofenac potásico+paracetamol; diclofenac sódico+misoprostol; diclofenac sódico+omeprazol; naproxeno+esomeprazol
+M199 M150 M19 | Antiinflamatorio para artrosis | meloxicam; celecoxib; etoricoxib; piroxicam; lornoxicam
+M545 R520 | Dolor con contractura | diclofenac potásico+pridinol; diclofenac sódico+orfenadrina; meloxicam+pridinol; naproxeno+carisoprodol; piroxicam+carisoprodol; piroxicam+carisoprodol+asoc.; ibuprofeno+clorzoxazona; paracetamol+orfenadrina; carisoprolol+paracetamol; clonixinato lisina+ciclobenzapri; diclofenac potásico+betametasona; diclofenac+vit.b,complejo; diclofenac+vit.b12+asoc.; diclofenac+vit.b12+betametasona; diclofenac potásico+vit.b12+beta; piroxicam+vit.b12; piroxicam+dexametasona+asoc.; meloxicam+betametasona+asoc.; clonixinato lisina+vit.b,compl.
+M545 R252 | Relajante muscular | carisoprodol; ciclobenzaprina; pridinol,mesilato; tiocolchicosido; tizanidina
+R252 | Espasticidad y calambres | baclofeno
+R520 M545 | Analgésico opioide | tramadol; tramadol+paracetamol; diclofenac sodico+tramadol; diclofenac sódico+codeína; codeína+paracetamol; ibuprofeno+codeína
+R520 | Analgésico potente | ketorolac; ketorolac trometamina; clonixinato lisina; meperidina; morfina,clorhidrato; morfina,sulfato; oxicodona; nalbufina; fentanilo; buprenorfina
+F112 R520 | Dependencia de opioides / dolor | metadona; naltrexona
+R104 R520 | Antiespasmódico (cólicos) | propinox; propinox+clonixinato de lisina; propinox+dipirona; hioscina,n-butilbr.+dipirona; camilofina+dipirona; homatropina,metilbr.; homatropina,metilbr.+asoc.; alverina+simeticona; floroglucinol+trimetoxibenceno
+M150 M199 M19 | Artrosis | diacereína; diacereína+sulf.glucosamina pot.; condroitín,sulfato; condroitín,sulfato+asoc.; condroitín,sulfato+glucosamina; glucosamina; glucosamina,potásica
+M069 | Artritis reumatoidea | leflunomida; metotrexato
+M329 M069 | Lupus y artritis | hidroxicloroquina; cloroquina
+M810 | Osteoporosis | alendronato; risedronato; ibandrónico,ác.; ibandrónico,ác.+asoc.; ibandronato,sód.+calcio+vit.d3; calcitonina; estroncio,ranelato
+E835 M810 | Calcio y vitamina D | calcio; calcio,acetato; calcio,carbonato; calcio,carbonato+asoc.; calcio,carbonato+vit.d3; calcio,citrato; calcio,citrato+vit.d3; calcio,lactogluconato+calcio,car; lactogluconato,calcio+calcio,car; calcitriol; flúor+calcio; sodio,fluoruro
+
+# --- Migraña, mareo, neurología ---
+G43 R51 | Migraña | sumatriptán; naratriptán; zolmitriptán; ergotamina+asoc.; ergotamina+cafeína+asoc.; ibuprofeno+ergotamina+cafeína; clonixinato lisina+ergotamina
+H813 R42 | Vértigo | betahistina
+R42 H813 | Mareos | cinarizina; vincamina+cinarizina
+H813 G43 R42 | Vértigo y migraña | flunarizina
+R42 R11 | Mareos y náuseas | dimenhidrinato
+G40 R568 | Anticonvulsivo | carbamazepina; oxcarbazepina; lamotrigina; levetiracetam; lacosamida; fenitoína; difenilhidantoinato de calcio; difenilhidantoinato ca+fenobarb.; fenobarbital; felbamato; etosuximida; vigabatrin; zonisamide; clobazam; valproico,ác.; sodio,divalproato; magnesio,valproato
+G40 G43 | Epilepsia y migraña | topiramato
+M544 R520 G40 | Dolor neuropático y epilepsia | pregabalina; gabapentin
+G629 E114 | Neuropatía | tióctico,ác.; tióctico,ác.+pancreatina+asoc.; vit.b1 b6 b12+ác.tióctico; acetilcarnitina
+F067 | Memoria / deterioro cognitivo | memantine; donepezilo; galantamina; rivastigmina; memantine+donepezilo; memantine clorh.+donepezilo clor; nimodipina; nimodipina+citicolina; idebenona+nimodipina; citicolina; colindifosfato de citidina; nicergolina; piracetam; aniracetam; idebenona; cerebrolisina; ginkgo biloba; gaba+vit.b6; levoglutamina+vit.b6+asoc.
+G20 | Parkinson | levodopa+benserazida; levodopa+carbidopa; levodopa+carbidopa+entacapone; rasagilina; selegilina; amantadina; biperideno; trihexifenidilo; piribedil
+G20 G258 | Parkinson y piernas inquietas | pramipexol; ropinirol; rotigotina
+G700 | Miastenia | piridostigmina
+F900 | Déficit de atención | metilfenidato; atomoxetina
+G474 | Somnolencia / narcolepsia | modafinilo
+R53 | Astenia / fatiga | sulbutiamina; arginina; ginseng+vit.+minerales; coenzima Q10+asoc.
+
+# --- Salud mental y sueño ---
+F412 | Antidepresivo / ansiolítico | sertralina; escitalopram; citalopram; fluoxetina; paroxetina; fluvoxamina; venlafaxina; desvenlafaxina; agomelatina; tianeptina; mianserina; nortriptilina+asoc.
+F412 F172 | Antidepresivo (también tabaquismo) | bupropión
+F412 R520 | Antidepresivo y dolor crónico | duloxetina; amitriptilina
+F429 F412 | Antidepresivo | clomipramina
+F412 G470 | Antidepresivo / sueño | mirtazapina; trazodone
+F412 | Ansiolítico | alprazolam; bromazepam; lorazepam; clorazepato dipotásico; beta-alanina+oxazepam; alprazolam+sulpirida; sulpirida+clorazep.dipotásico; sulpirida
+F412 G40 | Ansiolítico y anticonvulsivo | clonazepam
+F412 R252 R568 | Ansiolítico y relajante | diazepam
+G470 | Insomnio | zolpidem; zopiclona; eszopiclona; flunitrazepam; midazolam
+F20 | Antipsicótico | risperidona; paliperidona; olanzapina; clozapina; haloperidol; levomepromazina; pipotiazina; propericiazina; tioridazina; trifluoperazina; ziprasidona
+F20 F412 | Antipsicótico (dosis bajas: sueño o ansiedad) | quetiapina
+F20 F319 | Antipsicótico | aripiprazol
+F319 | Trastorno bipolar | litio,carbonato
+F172 | Dejar de fumar | vareniclina,tartrato; nicotina; citisiniclina
+
+# --- Digestivo ---
+K297 | Protector gástrico | omeprazol; pantoprazol; esomeprazol; lansoprazol; dexlansoprazol; rabeprazol; vonoprazan; famotidina; sucralfato; omeprazol+sodio,bicarbonato
+K219 K297 | Acidez y reflujo | magaldrato+simeticona; aluminio,hidr.+magn.hidr.+oxetac; aluminio,hidr.+magn.hidr.+simet.; aluminio,hidr.+magnesio,hidr.
+K30 R11 | Digestión lenta | itopride; mosapride; cinitaprida; cinitaprida+simeticona
+R11 K30 | Náuseas y vómitos | metoclopramida; domperidona; metoclopramida+asoc.; metoclopramida+simeticona+asoc.
+O219 R11 | Náuseas del embarazo | doxilamina+piridoxina
+K30 | Enzimas digestivas | enzimas digestivas; enzimas digestivas+asoc.; metoclopramida+pancreatina+asoc.; takadiastasa+pancreatina+pepsina; dehidrocólico,ác.+asoc.; domperidona+enzimas digest.+asoc
+K868 | Insuficiencia pancreática | pancreatina+asoc.
+R14 | Gases | simeticona; siliconas; siliconas+asoc.; pancreatina+dimetilpolisiloxano; simeticona+pancreatina+domperid.
+K589 R104 | Colon irritable | trimebutina; trimebutina+simeticona; trimebutina+bromazepam; trimebutina+domperidona+simetic.; diazepam+trimebutina; otilonio,bromuro; otilonio,bromuro+diazepam; pinaverio,bromuro; clebopride+simeticona+asoc.; domperidona+bromazepam+simetic.; alprazolam+domperidona+asoc.
+K649 | Hemorroides | trimebutina+ruscogenina; cincocaína,clorh.+asoc.; lidocaína+hidrocortisona; lidocaína+hidrocortisona+asoc.
+K590 | Laxante | lactulosa; bisacodilo; bisacodilo+asoc.; antraquinona; peg 3350; peg 3350+asoc.; peg 3350+bisacodilo; plántago ovata; plántago ovata+cassia angustif.; psyllium; psyllium+asoc.; llantén+senósidos a y b; sodio,picosulfato; sodio,picosulfato+asoc.; sodio,fosfato; sodio,fosfato+asoc.; sodio,fosfato+bisacodilo; sodio,sulfato anhidro+asoc.; fosfato disódico+fosfato monosód; glicerina+asoc.; policarbófilo ác.
+A09 | Diarrea | loperamida; loperamida+simeticona; loperamida+neomicina; bismuto,hidróxido+pectina; furazolidona; ftalilsulfatiazol+asoc.; nitazoxanida
+A09 | Probiótico | saccharomyces boulardii; lactobacilos; lactobacilos+asoc.
+K589 A09 | Antibiótico intestinal | rifaximina
+K519 K509 | Enfermedad inflamatoria intestinal | mesalazina; sulfasalazina
+K802 | Cálculos biliares / hígado | ursodesoxicólico,ác.
+E739 | Intolerancia a la lactosa | lactasa
+
+# --- Respiratorio y alergia ---
+J20 J40 | Mucolítico | ambroxol; acetilcisteína; carboximetilcisteína; hedera helix; ambroxol+butetamato; ambroxol+clenbuterol
+R05 J20 | Antitusivo | dextrometorfano; butamirato,citrato; butetamato; carbocisteína+dextrometorfano br; carboximetilcisteína+dextrometor; clofedianol+bromhexina; ambroxol+butamirato+clorfeniram.; bromhexina+asoc.; dihidrocodeinona+resina-clorf.; glicerilguayacólico éter+asoc.
+J00 J069 | Antigripal / resfrío | paracetamol+clorfeniramina+asoc.; paracetamol+difenhidramina+asoc.; paracetamol+pseudoefedrina+asoc.; ibuprofeno+pseudoefedrina; clorfeniramina maleato+ibuprofen; clorfeniramina+dextrometorfano; ambroxol+paracetamol+asoc.; acetilcisteína+paracet.+asoc.; pseudoefedrina+asoc.; isoefedrina+asoc.; fenilefrina+asoc.
+J029 J069 | Dolor de garganta | bencidamina,clor.+cetilpiridinio; bencidamina,clorhidrato; hexetidina+bencidamina; tirotricina+asoc.; tirotricina+benzocaína; tirotricina+benzocaína+asoc.; decualinio,cloruro; hexilresorcinol+lidocaína+asoc.; acetilcisteína+tirotricina+asoc.; enoxolona+asoc.
+J40 J459 | Broncodilatador | salbutamol; fenoterol; clenbuterol; hexoprenalina; teofilina anhidra; salbutamol+beclometasona
+J449 J40 | EPOC | ipratropio,bromuro; tiotropio; tiotropio,bromuro; umeclidinio; umeclidinio+vilanterol; indacaterol; roflumilast; salbutamol+ipratropio,br.; ipratropio,bromuro+fenoterol; budesonida+glicopirronio+formote; fluticasona,furoato+umeclidinio+
+J459 J449 | Asma y EPOC | budesonide; budesonide+formoterol; formoterol; fluticasona+salmeterol; fluticasona,furoato+vilanterol; mometasona+formoterol
+J459 J304 | Asma y rinitis | montelukast; cromoglicato disódico
+J304 | Rinitis alérgica | fluticasona; fluticasona,furoato; fluticasona,propionato; fluticasona+azelastina; azelastina; montelukast+levocetirizina; loratadina+pseudoefedrina; desloratadina+pseudoefedrina; fexofenadina+pseudoefedrina
+J310 | Congestión nasal | oximetazolina; fluticasona+oximetazolina clorh.
+T784 | Antialérgico | loratadina; desloratadina; cetirizina; fexofenadina; rupatadina; difenhidramina; difenhidramina+asoc.; clorfeniramina; clorfeniramina+asoc.; dexclorfeniramina; carbinoxamina; ketotifeno; prometazina; ciproheptadina+calcio+asoc.; loratadina+betametasona; desloratadina+betametasona; fexofenadina+betametasona; dexametasona+clorfeniramina; loratadina+ambroxol
+T784 L299 | Alergia y picazón | hidroxicina
+T784 L23 | Corticoide (confirmar motivo) | meprednisona; prednisona; prednisolona; prednisolona+asoc.; deflazacort; dexametasona; betametasona; betametasona (acet.y fosf.disod); betametasona (diprop.y f.disod.); betametasona (fosfato disódico); betametasona+asoc.; triamcinolona
+D849 J069 | Estimulante de defensas | lisado bacteriano; lisado bacteriano+vit.a; glicoproteínas+ribosomas; glucoprot.de enterobacterias; ribosomas+proteoglicanos; pool bacteriano; vacuna oral polivalente; vacuna polimicrob.polimicót.; timomodulina; antígenos; antígenos+asoc.; gammaglobulina humana+histamina
+
+# --- Infecciones ---
+A499 J20 | Antibiótico | amoxicilina; azitromicina; claritromicina; amoxicilina+clavulánico,ác.; amoxicilina+ác.clavulánico+asoc.; amoxicilina+sulbactam; amoxicilina+acetilcisteína; amoxicilina+ambroxol; amoxicilina+bromhexina; amoxicilina+brovanexina; claritromicina+ambroxol; levofloxacina
+A499 | Antibiótico | ampicilina; ampicilina+sulbactam; amikacina; cefadroxilo; cefalexina; cefazolina; cefixima; cefoxitina; ceftazidima; ceftriaxona; cefuroxima; clindamicina; colistina metansulfonato; dihidroestreptomicina+asoc.; doxiciclina; eritromicina; espiramicina; estreptomicina; fenoximetilpenicilina; gentamicina; imipenem+cilastatín; lincomicina; limeciclina; minociclina; penicilina g benzatínica; sultamicilina; tetraciclina; vancomicina; sulfadiazina; neomicina
+N390 A499 | Antibiótico urinario | ciprofloxacina; ofloxacina; norfloxacina; nitrofurantoína; fosfomicina; sulfametoxazol+trimetoprima
+N390 R30 | Dolor al orinar | fenazopiridina; norfloxacina+fenazopiridina
+A499 K051 | Antibiótico odontológico | espiramicina+metronidazol
+A499 | Antibiótico / antiparasitario | metronidazol; metronidazol+asoc.; tinidazol
+B829 | Antiparasitario | mebendazol; mebendazol+tinidazol; tiabendazol; praziquantel
+B86 B829 | Sarna y parásitos | ivermectina
+B86 | Sarna y piojos | permetrina; permetrina+bencilo,benzoato; benzocaína+permetrina+bencilo,be
+B572 | Chagas | benznidazol
+B589 | Toxoplasmosis | pirimetamina
+A169 | Tuberculosis | isoniacida; rifampicina; rifampicina+isoniacida
+B009 B029 | Antiviral (herpes) | aciclovir; valaciclovir
+B009 | Herpes labial | aciclovir+hidrocortisona; idoxuridina
+J111 | Gripe | oseltamivir
+B351 B369 | Hongos | terbinafina; itraconazol; griseofulvina; efinaconazol; ciclopirox; zinc,undecilenato+asoc.
+B369 B373 | Hongos | fluconazol; ketoconazol; clotrimazol; miconazol; nistatina; tioconazol; tioconazol+asoc.; isoconazol; ciclopiroxolamina
+N760 B373 | Óvulos / crema vaginal | metronidazol+miconazol; miconazol+metronidazol+asoc.; clindamicina+ketoconazol; nistatina+neomicina+asoc.; natamicina
+Z251 | Vacuna antigripal | antígenos virus influenza
+Z246 | Vacuna de hepatitis | antígeno hepatitis a; antígeno hepatitis b
+Z238 | Vacuna de neumococo | polisacáridos de neumococos; polisacáridos de s.pneumoniae
+Z235 | Vacuna antitetánica | toxoide tetánico; toxoide tetánico+diftérico; gammaglobulina antitetán.+toxoid
+Z274 | Vacuna triple viral | virus saram.+parotiditis+rubéola
+Z258 | Vacuna de varicela | virus atenuados varicela
+T630 | Suero antiofídico | suero antiofídico
+
+# --- Ojos y oídos ---
+H409 | Glaucoma | latanoprost; latanoprost+timolol; bimatoprost; bimatoprost+timolol; travoprost; travoprost+timolol; timolol,maleato; levobunolol; carteolol,clorh.; brimonidina; brimonidina+timolol; brinzolamida; brinzolamida+timolol; dorzolamida; dorzolamida+timolol; dorzolamida+timolol+brimonidina; pilocarpina; pilocarpina+timolol
+H409 R600 | Glaucoma / diurético | acetazolamida
+H041 H571 | Ojo seco | hialuronato sódico; hialuronato sódico+asoc.; carbomer; carbomer 974 p; carbomer 974 p+asoc.; carboximetilcelulosa sódica; carboximetilcelulosa sód.+asoc.; hidroxipropilmetilcelulosa; hidroxipropilmetilcelulosa+asoc.; dextrán+hidroxipropilmetilcel; polietilenglicol+propilenglicol; polietilenglicol+propilenglicol+; trehalosa+caboximetilcelulosa,só
+H168 H571 | Antibiótico ocular | moxifloxacina; gatifloxacina; tobramicina; cloranfenicol+asoc.; polimixina b+neomicina+asoc.
+H168 H103 | Antibiótico y corticoide ocular | tobramicina+dexametasona; tobramicina+dexametasona+asoc.; moxifloxacina+dexametasona clor.; moxifloxacina+dexametasona fosf.; gatifloxacina+dexametasona; gatifloxacina+prednisolona,acet.; loteprednol+tobramicina; dexametasona+neomicina; dexametasona+neomicina+asoc.; prednisolona+cloramfenicol; diclofenac sódico+tobramicina
+H103 H571 | Antiinflamatorio ocular | fluorometolona; fluorometolona+asoc.; loteprednol,etabonato; difluprednato; nepafenac; bromfenac; prednisolona acetato+fenilefrina; prednisolona+fenilefrina; dexametasona+nafazolina+asoc.
+H101 | Alergia ocular | bepotastina,besilato; epinastina; nafazolina+cromoglicato disódico
+H103 | Ojo rojo / congestión | nafazolina; nafazolina+asoc.; tetrahidrozolina
+H168 | Queratitis viral | ganciclovir
+H571 H209 | Gotas para examen o inflamación ocular | atropina,sulfato; tropicamida; fenilefrina+tropicamida; proparacaína
+H353 | Salud de la retina | luteína+vit.c+vit.e+asoc.
+H609 | Gotas para el oído | ciprofloxacina+hidrocortisona; ciproflox.+hidrocort.+lidocaina; ciprofloxacina+dexametasona
+
+# --- Piel ---
+L23 | Corticoide para la piel | hidrocortisona; hidrocortisona+asoc.; clobetasona; mometasona; mometasona furoato; difluocortolona+asoc.; triamcinolona+asoc.; vit.a+triamcinolona
+L409 L23 | Corticoide potente / psoriasis | clobetasol; betametasona+salicílico,ác.; betametasona+salicílico,ác.+asoc
+L409 | Psoriasis | calcipotriol; calcipotriol+betametasona,diprop; coaltar; coaltar+asoc.; acitretina
+L080 B369 | Crema antibiótica / antimicótica | betametasona+gentamic.+miconazol; betametasona+gentamicina; betametasona+gentamicina+asoc.; betametasona+neomicina; clotrimazol+betametasona; gentamicina+clotrimazol+betamet.; gentamicina+asoc.; ketoconazol+hidrocort.+gentamic.; diflorasona+econazol+gentamicina; diflorasona+gentamicina; oxitetraciclina+hidrocortisona; neomicina+asoc.
+L080 | Antibiótico para la piel | mupirocina; fusídico,ác.; fusídico,ác.+betametasona; fusídico,ác.+hidrocortisona; sodio,fusidato; rifamicina; nitrofurazona
+L700 | Acné | adapaleno; adapaleno+benzoílo,peróxido; benzoílo,peróxido; clindamicina+benzoílo,peróxido; isotretinoína; retinoico,ác.; retinoico,ác.+asoc.; tretinoína; tretinoína+asoc.
+L719 L700 | Rosácea / acné | dapsona
+L209 | Dermatitis atópica | crisaborol
+L400 L209 | Inmunosupresor | ciclosporina
+L219 | Dermatitis seborreica / queratolítico | salicílico,ác.; salicílico,ác.+asoc.
+L649 | Caída del cabello | minoxidil; alfatradiol; cistina+asoc.; biotina
+L811 | Manchas | hidroquinona+asoc.
+L853 | Piel seca / protector | insaponificables; glicéridos nat.+vit.a+vit.d; aloe vera; caléndula,extr.glicólico; trolamina; propilenglicol; vit.e+vit.a+asoc.
+L22 | Paspadura / protector | zinc,óxido+asoc.; vit.a+bencetonio,cl.+asoc.
+L984 T300 | Heridas y quemaduras | sulfadiazina de plata; sulfadiazina de plata+asoc.; triticum vulgare+asoc.; colagenasa+cloranfenicol+asoc.; sangre de ternera,ext.desprotein; iodopovidona; clorhexidina; clorocresol+asoc.; butimerina+asoc.
+B07 L570 | Verrugas / queratosis | imiquimod; podofilox; fluorouracilo
+R520 | Anestésico local | lidocaína; lidocaína+asoc.; mentol+alcanfor+asoc.; alcanfor+bórico,ác.+asoc.
+K051 | Encías y boca | sodio,perborato+asoc.; sodio,fluoruro+asoc.
+
+# --- Urinario, próstata, sexual ---
+N40 | Próstata | tamsulosina; alfuzosina,clorh.; silodosina; finasteride; dutasteride; dutasteride+tamsulosina; tamsulosina+finasteride; serenoa repens; pygeum africanum+serenoa rep.; polen,extracto
+N40 I10 | Próstata y presión | doxazosina; terazosina
+N318 R32 | Vejiga hiperactiva | oxibutinina; solifenacina; tolterodina; darifenacina; trospio,cloruro; solifenacina+tamsulosina
+R339 | Retención urinaria | betanechol,cloruro
+N228 N200 | Cálculos urinarios | potasio,citrato
+N484 | Disfunción eréctil | sildenafil; tadalafilo; vardenafil; yohimbina+asoc.
+E875 | Potasio alto | poliestiren sulfonato cálcico
+
+# --- Minerales y vitaminas ---
+D509 | Hierro (anemia) | hierro; hierro,fumarato; hierro,polimaltosato; hierro,sacarato; hierro,sacarosa; hierro,succinato; hierro,sulfato; hierro,sulfato+asoc.; hierro+fólico,ác.; hierro+fólico,ác.+asoc.; hierro+vit.b12+fólico,ác.; hierro+vit.b12+fólico,ác.+asoc.
+E568 E56 E538 | Ácido fólico / B12 | fólico,ác.; fólico,ác.+asoc.; fólico,ác.+vit.b; vit.b12; aminoácidos+vit.b12
+E56 E568 | Vitaminas | vit.b,complejo; vit.b,complejo+asoc.; vit.b1; vit.b6; vit.b6+asoc.; aminoácidos+vit.b6; vit.a; vit.a+vit.c+vit.d; vit.c; vit.c+citroflavonoide; vit.c+citroflavonoide+asoc.; vit.c+vit.e+betacaroteno; vit.c+vit.e+betacaroteno+asoc.; vit.e; vit.+minerales; ciproheptadina+vit.+asoc.
+E56 E559 | Vitamina D | vit.d; vit.d3
+E561 | Vitamina K | vit.k; vit.k1
+E834 R252 | Magnesio | magnesio; magnesio+asoc.; magnesio+vit.c; magnesio+ginseng+asoc.
+E876 | Potasio | potasio,cloruro; potasio,cloruro+asoc.; potasio,gluconato
+E618 | Zinc | zinc-piridin-3carboxilato
+E86 | Solución salina / hidratación | sodio,cloruro; sodio,cloruro+asoc.; sodio,carbonato
+J310 | Lavado nasal | sodio,cloruro+carragenina; sodio,cloruro+xilitol
+
+# --- Sin sugerencia ---
+- | Sin diagnóstico asociado | accesorio; almidón de maíz modificado; atracurio,besilato; poliacrílico,ác.
+
+# --- Otras ---
+I10 | Antihipertensivo con diurético | candesartán+hidroclorotiazida
+M199 H041 | Ácido hialurónico (articular u ocular) | hialurónico,ác.
+N946 R520 | Dolor menstrual | mefenámico,ác.
+A499 J20 | Antibiótico | sulfametoxazol+trimetoprima+asoc
+- | Confirmar el diagnóstico | inosina,monofosfato disódico; nandrolona; triiodotironina+flumetasona
+I10 | Antihipertensivo con otros | atenolol+asoc.

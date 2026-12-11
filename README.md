@@ -6,20 +6,16 @@ Las sugerencias son orientativas: el código tiene que coincidir con el diagnós
 
 ## Usar en la computadora
 
-Abrí `index.html` en el navegador. No necesita instalación (la búsqueda con IA solo funciona en el sitio publicado).
+Abrí `index.html` en el navegador. No necesita instalación.
 
-## Búsqueda con IA
+## Actualizar el listado de PAMI (cada dos meses)
 
-Si un medicamento no está en la base, la app puede buscarlo en la web con Claude. En Vercel, en
-Settings → Environment Variables, cargar y después volver a desplegar:
+1. Descargar el Excel desde https://datos.pami.org.ar/dataset/medicamentos-para-afiliados
+2. Ejecutar `python tools/importar_pami.py ruta/al/archivo.xlsx DD/MM/AAAA` (fecha de vigencia)
+3. Si avisa drogas sin asignar, agregarlas en `tools/codigos_drogas.txt` y repetir.
+4. Actualizar la fecha en el pie de `index.html` y subir los cambios.
 
-| Variable | Qué es |
-| --- | --- |
-| `ANTHROPIC_API_KEY` | Clave de https://platform.claude.com (se paga por uso) |
-| `CLAVE_ACCESO` | Contraseña que pide la app antes de buscar con IA |
-| `CLAUDE_MODEL` | Opcional. Por defecto `claude-opus-5-5`; `claude-haiku-5-5` es más barato |
-
-Solo se envía el nombre del medicamento. No escribir datos de afiliados en el buscador.
+Datos de medicamentos: INSSJP (PAMI), licencia CC BY 4.0. Los códigos asignados no son de PAMI.
 
 ## Agregar medicamentos para todos
 
